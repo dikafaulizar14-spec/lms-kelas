@@ -123,7 +123,7 @@ function loginShell(guru,form){
 }
 function enterGo(){app.querySelectorAll("input").forEach(i=>i.onkeydown=e=>{if(e.key=="Enter")$("go").click()})}
 function sLogin(err,k){
-  app.innerHTML=loginShell(false,`<h2>Selamat datang</h2><p class="mu">Masuk dengan NISN dan nama lengkap sesuai data sekolah.</p><label class="fld">NISN<input id="n1" placeholder="Contoh: 0012345678" inputmode="numeric" autocomplete="off" value="${esc(k?k.nisn:"")}"></label><label class="fld">Nama lengkap<input id="n2" placeholder="Nama sesuai data sekolah" autocomplete="off" value="${esc(k?k.nama:"")}"></label><button class="b wide" id="go">Masuk</button><p class="er" role="alert">${esc(err||"")}</p><p class="mu sm">Tidak bisa masuk? Hubungi guru kelas Anda.</p>`);
+  app.innerHTML=loginShell(false,`<h2>Selamat datang</h2><p class="mu">Masuk dengan NISN atau NIS dan nama lengkap sesuai data sekolah.</p><label class="fld">NISN atau NIS<input id="n1" placeholder="Contoh: 0012345678" inputmode="numeric" autocomplete="off" value="${esc(k?k.nisn:"")}"></label><label class="fld">Nama lengkap<input id="n2" placeholder="Nama sesuai data sekolah" autocomplete="off" value="${esc(k?k.nama:"")}"></label><button class="b wide" id="go">Masuk</button><p class="er" role="alert">${esc(err||"")}</p><p class="mu sm">Tidak bisa masuk? Hubungi guru kelas Anda.</p>`);
   $("go").onclick=()=>{me={nisn:$("n1").value.trim(),nama:$("n2").value.trim()};sLoad()};enterGo();
 }
 async function sLoad(){
@@ -187,7 +187,7 @@ function gLogin(err){
   $("eye").onclick=()=>{const p=$("pw"),h=p.type=="password";p.type=h?"text":"password";$("eye").textContent=h?"Sembunyikan":"Tampilkan"};enterGo();
 }
 async function gLoad(msg){
-  try{G=await call({a:"g_data",pw});sessionStorage.setItem("pw",pw);if(rem)localStorage.setItem("pw",pw);if(!KL().includes(cls))cls=KL()[0]||"";gView();if(msg)say(msg)}
+  try{G=await call({a:"g_data",pw});abK="";sessionStorage.setItem("pw",pw);if(rem)localStorage.setItem("pw",pw);if(!KL().includes(cls))cls=KL()[0]||"";gView();if(msg)say(msg)}
   catch(e){if(G)say(e.message,1);else{sessionStorage.removeItem("pw");localStorage.removeItem("pw");gLogin(e.message)}}
 }
 async function gDo(o,msg){try{await call({pw,...o});await gLoad(msg)}catch(e){say(e.message,1)}}
@@ -198,19 +198,19 @@ function gView(){
 }
 function gSiswa(){
   const L=G.siswa.filter(s=>s.kelas==cls);
-  return `<div class="c"><div class="row"><button class="b" data-g="addf">+ Siswa</button><label class="b s fl">Impor Excel/CSV<input type="file" id="fi" accept=".xlsx,.xls,.csv" hidden></label><button class="b s" data-g="paste">Tempel data</button><button class="b s" data-g="dls">Unduh Excel</button><button class="b s dn" data-g="dels">Hapus terpilih</button></div><div id="pnl"></div><p class="mu">${L.length} siswa di kelas ${esc(cls)}. Kolom impor: NIS, NISN, Nama, L/P.</p><div class="sc"><table><tr><th><input type="checkbox" id="all"></th><th>No</th><th>NIS</th><th>NISN</th><th>Nama</th><th>L/P</th></tr>${L.map((s,i)=>`<tr><td><input type="checkbox" class="ck" value="${esc(s.nisn)}"></td><td>${i+1}</td><td>${esc(s.nis)}</td><td>${esc(s.nisn)}</td><td>${esc(s.nama)}</td><td>${esc(s.jk)}</td></tr>`).join("")}</table></div></div>`;
+  return `<div class="c"><div class="row"><button class="b" data-g="addf">+ Siswa</button><label class="b s fl">Impor Excel/CSV<input type="file" id="fi" accept=".xlsx,.xls,.csv" hidden></label><button class="b s" data-g="paste">Tempel data</button><button class="b s" data-g="dls">Unduh Excel</button><button class="b s dn" data-g="dels">Hapus terpilih</button></div><div id="pnl"></div><p class="mu">${L.length} siswa di kelas ${esc(cls)}. Kolom impor: NIS, NISN, Nama, L/P. Siswa boleh hanya punya NIS atau NISN, dan bisa masuk dengan salah satunya.</p><div class="sc"><table><tr><th><input type="checkbox" id="all"></th><th>No</th><th>NIS</th><th>NISN</th><th>Nama</th><th>L/P</th></tr>${L.map((s,i)=>`<tr><td><input type="checkbox" class="ck" value="${esc(s.key)}"></td><td>${i+1}</td><td>${esc(s.nis)||"-"}</td><td>${esc(s.nisn)||"-"}</td><td>${esc(s.nama)}</td><td>${esc(s.jk)}</td></tr>`).join("")}</table></div></div>`;
 }
 function parseRows(rows){
   rows=rows.filter(r=>r.some(c=>String(c).trim()));if(!rows.length)return[];
   const lo=rows[0].map(c=>String(c).trim().toLowerCase()),f=re=>lo.findIndex(x=>re.test(x));
   let i={nis:f(/^nis$/),nisn:f(/^nisn$/),nama:f(/^nama( siswa)?$/),jk:f(/^(l\/p|jk|jenis kelamin)$/)},st=1;
   if(i.nama<0)i.nama=f(/nama/);
-  if(i.nama<0||i.nisn<0){i={nis:0,nisn:1,nama:2,jk:3};st=0}
+  if(i.nama<0||(i.nisn<0&&i.nis<0)){i={nis:0,nisn:1,nama:2,jk:3};st=0}
   const g=(r,j)=>j<0?"":String(r[j]==null?"":r[j]).trim();
-  return rows.slice(st).map(r=>{const k=g(r,i.jk).charAt(0).toUpperCase();return{nis:g(r,i.nis),nisn:g(r,i.nisn),nama:g(r,i.nama),jk:k=="P"||k=="L"?k:""}}).filter(s=>s.nama&&s.nisn);
+  return rows.slice(st).map(r=>{const k=g(r,i.jk).charAt(0).toUpperCase();return{nis:g(r,i.nis),nisn:g(r,i.nisn),nama:g(r,i.nama),jk:k=="P"||k=="L"?k:""}}).filter(s=>s.nama&&(s.nisn||s.nis));
 }
 function simpanSiswa(list){
-  if(!list.length)return say("Tidak ada baris yang terbaca. Pastikan NISN dan Nama terisi",1);
+  if(!list.length)return say("Tidak ada baris yang terbaca. Pastikan Nama dan NIS atau NISN terisi",1);
   gDo({a:"g_siswa_simpan",kelas:cls,rows:list},list.length+" siswa disimpan");
 }
 function soalText(x){return x.soal.map(q=>q.q+"\n"+q.o.map((o,j)=>"ABCDE"[j]+". "+o).join("\n")+"\nJawaban: "+"ABCDE"[q.a]).join("\n\n")}
@@ -258,7 +258,7 @@ function gNilai(){
   let body;
   if(x.tipe=="tugas"){
     body=S.map(s=>{
-      const t=G.tugas.find(t=>t.kid==x.id&&String(t.nisn)==String(s.nisn));
+      const t=G.tugas.find(t=>t.kid==x.id&&String(t.nisn)==String(s.key));
       if(!t)return `<tr><td>${esc(s.nama)}</td><td class="mu" colspan="4">Belum mengumpulkan</td></tr>`;
       const late=x.tutup&&String(t.waktu).slice(0,10)>x.tutup;
       return `<tr><td>${esc(s.nama)}</td><td>${late?"Terlambat":"Tepat waktu"}<br><small class="mu">${esc(String(t.waktu).replace("T"," "))}</small></td><td><details><summary>Lihat</summary><p class="pre">${esc(t.teks)}</p>${/^https:\/\//.test(t.tautan)?`<a href="${esc(t.tautan)}" target="_blank" rel="noopener">Buka tautan siswa</a>`:""}</details></td><td><input id="nv${t.id}" value="${esc(t.nilai)}" placeholder="Nilai" style="width:70px"><input id="nc${t.id}" value="${esc(t.catatan)}" placeholder="Catatan"></td><td><button class="b s" data-nt="${t.id}">Simpan</button></td></tr>`;
@@ -267,7 +267,7 @@ function gNilai(){
   }else{
     const nil=[];
     body=S.map(s=>{
-      const hs=G.hasil.filter(h=>h.kid==x.id&&String(h.nisn)==String(s.nisn));
+      const hs=G.hasil.filter(h=>h.kid==x.id&&String(h.nisn)==String(s.key));
       if(!hs.length)return `<tr><td>${esc(s.nama)}</td><td class="mu" colspan="3">Belum mengerjakan</td></tr>`;
       const b=hs.slice().sort((p,q)=>q.nilai-p.nilai)[0];nil.push(+b.nilai);
       return `<tr><td>${esc(s.nama)}</td><td>${esc(b.nilai)}${hs.length>1?` <small class="mu">(terbaik dari ${hs.length}x)</small>`:""}</td><td>${esc(b.benar)}/${esc(b.total)}<br><small class="mu">${esc(String(b.waktu).replace("T"," "))}</small></td><td>${x.tipe=="ulangan"?`<button class="b s dn" data-hdel="${b.id}">Hapus (izinkan ulang)</button>`:""}</td></tr>`;
@@ -280,9 +280,9 @@ function gNilai(){
 function rekap(){
   const L=G.konten.filter(k=>k.kelas==cls&&k.tipe!="materi"),S=G.siswa.filter(s=>s.kelas==cls);
   const head=["No","NISN","Nama"].concat(L.map(k=>cap(k.tipe)+": "+k.judul));
-  const data=S.map((s,i)=>[i+1,s.nisn,s.nama].concat(L.map(k=>{
-    if(k.tipe=="tugas"){const t=G.tugas.find(t=>t.kid==k.id&&String(t.nisn)==String(s.nisn));return t?t.nilai:""}
-    const hs=G.hasil.filter(h=>h.kid==k.id&&String(h.nisn)==String(s.nisn));return hs.length?Math.max(...hs.map(h=>+h.nilai)):"";
+  const data=S.map((s,i)=>[i+1,s.key,s.nama].concat(L.map(k=>{
+    if(k.tipe=="tugas"){const t=G.tugas.find(t=>t.kid==k.id&&String(t.nisn)==String(s.key));return t?t.nilai:""}
+    const hs=G.hasil.filter(h=>h.kid==k.id&&String(h.nisn)==String(s.key));return hs.length?Math.max(...hs.map(h=>+h.nilai)):"";
   })));
   rows2xlsx("Rekap Nilai "+cls+".xlsx",[["Rekap",[head].concat(data)]]);
 }
@@ -341,14 +341,14 @@ let abT="",abD={},abK="",abF="",abE="";
 const ST=[["H","Hadir"],["S","Sakit"],["I","Izin"],["A","Alpa"],["C","Cabut"]];
 function abRekap(f,e){
   const S=G.siswa.filter(s=>s.kelas==cls),A=G.absensi.filter(a=>a.kelas==cls&&a.tanggal>=f&&a.tanggal<=e);
-  return S.map((s,i)=>{const c={H:0,S:0,I:0,A:0,C:0};A.filter(a=>String(a.nisn)==String(s.nisn)).forEach(a=>{if(c[a.status]!=null)c[a.status]++});const n=c.H+c.S+c.I+c.A+c.C;return{i,s,c,n,p:n?Math.round(c.H*1000/n)/10:0}});
+  return S.map((s,i)=>{const c={H:0,S:0,I:0,A:0,C:0};A.filter(a=>String(a.nisn)==String(s.key)).forEach(a=>{if(c[a.status]!=null)c[a.status]++});const n=c.H+c.S+c.I+c.A+c.C;return{i,s,c,n,p:n?Math.round(c.H*1000/n)/10:0}});
 }
 function gAbsen(){
   const S=G.siswa.filter(s=>s.kelas==cls),t=abT||today(),key=t+"|"+cls;
   if(abK!=key){abK=key;abD={};G.absensi.filter(a=>a.tanggal==t&&a.kelas==cls).forEach(a=>abD[a.nisn]=a.status)}
-  const cn={H:0,S:0,I:0,A:0,C:0};S.forEach(s=>{if(abD[s.nisn])cn[abD[s.nisn]]++});
+  const cn={H:0,S:0,I:0,A:0,C:0};S.forEach(s=>{if(abD[s.key])cn[abD[s.key]]++});
   const f=abF||today().slice(0,8)+"01",e=abE||today(),R=abRekap(f,e);
-  return `<div class="c"><div class="row"><input type="date" id="abt" value="${t}" style="max-width:170px"><button class="b s" data-g="abAll">Isi semua hadir</button><button class="b" data-g="abSave">Simpan absensi</button><button class="b s dn" data-g="abDel">Hapus absensi tanggal ini</button></div><p>${ST.map(x=>`<span class="chip s-${x[0]} on">${x[1]}: ${cn[x[0]]}</span>`).join(" ")} <span class="chip">Belum diisi: ${S.length-cn.H-cn.S-cn.I-cn.A-cn.C}</span></p><div class="sc"><table><tr><th>No</th><th>Nama</th><th>Kehadiran</th></tr>${S.map((s,i)=>`<tr><td>${i+1}</td><td>${esc(s.nama)}</td><td>${ST.map(x=>`<button class="sb s-${x[0]}${abD[s.nisn]==x[0]?" on":""}" data-ab="${esc(s.nisn)}|${x[0]}" title="${x[1]}">${x[0]}</button>`).join("")}</td></tr>`).join("")}</table></div><p class="mu">H Hadir, S Sakit, I Izin, A Alpa, C Cabut. Tekan status yang sama untuk membatalkan. Tekan Simpan absensi setelah selesai.</p></div><div class="c"><h3>Rekap kehadiran</h3><div class="row"><input type="date" id="arf" value="${f}"><input type="date" id="art" value="${e}"><button class="b s" data-g="abX">Unduh rekap Excel</button></div><div class="sc"><table><tr><th>No</th><th>Nama</th><th>H</th><th>S</th><th>I</th><th>A</th><th>C</th><th>% Hadir</th></tr>${R.map(x=>`<tr><td>${x.i+1}</td><td>${esc(x.s.nama)}</td>${ST.map(y=>`<td>${x.c[y[0]]}</td>`).join("")}<td>${x.p}%</td></tr>`).join("")}</table></div></div>`;
+  return `<div class="c"><div class="row"><input type="date" id="abt" value="${t}" style="max-width:170px"><button class="b s" data-g="abAll">Isi semua hadir</button><button class="b" data-g="abSave">Simpan absensi</button><button class="b s dn" data-g="abDel">Hapus absensi tanggal ini</button></div><p>${ST.map(x=>`<span class="chip s-${x[0]} on">${x[1]}: ${cn[x[0]]}</span>`).join(" ")} <span class="chip">Belum diisi: ${S.length-cn.H-cn.S-cn.I-cn.A-cn.C}</span></p><div class="sc"><table><tr><th>No</th><th>Nama</th><th>Kehadiran</th></tr>${S.map((s,i)=>`<tr><td>${i+1}</td><td>${esc(s.nama)}</td><td>${ST.map(x=>`<button class="sb s-${x[0]}${abD[s.key]==x[0]?" on":""}" data-ab="${esc(s.key)}|${x[0]}" title="${x[1]}">${x[0]}</button>`).join("")}</td></tr>`).join("")}</table></div><p class="mu">H Hadir, S Sakit, I Izin, A Alpa, C Cabut. Tekan status yang sama untuk membatalkan. Tekan Simpan absensi setelah selesai.</p></div><div class="c"><h3>Rekap kehadiran</h3><div class="row"><input type="date" id="arf" value="${f}"><input type="date" id="art" value="${e}"><button class="b s" data-g="abX">Unduh rekap Excel</button></div><div class="sc"><table><tr><th>No</th><th>Nama</th><th>H</th><th>S</th><th>I</th><th>A</th><th>C</th><th>% Hadir</th></tr>${R.map(x=>`<tr><td>${x.i+1}</td><td>${esc(x.s.nama)}</td>${ST.map(y=>`<td>${x.c[y[0]]}</td>`).join("")}<td>${x.p}%</td></tr>`).join("")}</table></div></div>`;
 }
 let jed=null;const HR=["Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
 function jForm(){
@@ -395,12 +395,12 @@ app.onclick=async e=>{
   else if(d.hdel){if(konfirm(t,"Yakin?"))gDo({a:"g_hasil_hapus",id:d.hdel},"Hasil dihapus, siswa bisa mengulang")}
   else if(d.g=="rekap"){rekap()}
   else if(d.ab){const p=d.ab.split("|");if(abD[p[0]]==p[1])delete abD[p[0]];else abD[p[0]]=p[1];$("body").innerHTML=gBody()}
-  else if(d.g=="abAll"){G.siswa.filter(s=>s.kelas==cls).forEach(s=>{if(!abD[s.nisn])abD[s.nisn]="H"});$("body").innerHTML=gBody()}
-  else if(d.g=="abSave"){const t=abT||today();gDo({a:"g_absen_simpan",tanggal:t,kelas:cls,rows:G.siswa.filter(s=>s.kelas==cls&&abD[s.nisn]).map(s=>({nisn:s.nisn,nama:s.nama,status:abD[s.nisn]}))},"Absensi tersimpan")}
+  else if(d.g=="abAll"){G.siswa.filter(s=>s.kelas==cls).forEach(s=>{if(!abD[s.key])abD[s.key]="H"});$("body").innerHTML=gBody()}
+  else if(d.g=="abSave"){const t=abT||today();gDo({a:"g_absen_simpan",tanggal:t,kelas:cls,rows:G.siswa.filter(s=>s.kelas==cls&&abD[s.key]).map(s=>({nisn:s.key,nama:s.nama,status:abD[s.key]}))},"Absensi tersimpan")}
   else if(d.g=="abDel"){if(konfirm(t,"Yakin hapus?")){abK="";gDo({a:"g_absen_hapus",tanggal:abT||today(),kelas:cls},"Absensi tanggal ini dihapus")}}
   else if(d.g=="abX"){
     const f=abF||today().slice(0,8)+"01",e=abE||today(),R=abRekap(f,e),A=G.absensi.filter(a=>a.kelas==cls&&a.tanggal>=f&&a.tanggal<=e),T=[...new Set(A.map(a=>a.tanggal))].sort();
-    rows2xlsx("Rekap Absensi "+cls+" "+f+" sd "+e+".xlsx",[["Rekap",[["No","NISN","Nama","Hadir","Sakit","Izin","Alpa","Cabut","% Hadir"]].concat(R.map(x=>[x.i+1,x.s.nisn,x.s.nama,x.c.H,x.c.S,x.c.I,x.c.A,x.c.C,x.p]))],["Per Tanggal",[["No","Nama"].concat(T)].concat(R.map(x=>[x.i+1,x.s.nama].concat(T.map(tt=>{const a=A.find(a=>a.tanggal==tt&&String(a.nisn)==String(x.s.nisn));return a?a.status:""}))))]]);
+    rows2xlsx("Rekap Absensi "+cls+" "+f+" sd "+e+".xlsx",[["Rekap",[["No","NISN","Nama","Hadir","Sakit","Izin","Alpa","Cabut","% Hadir"]].concat(R.map(x=>[x.i+1,x.s.key,x.s.nama,x.c.H,x.c.S,x.c.I,x.c.A,x.c.C,x.p]))],["Per Tanggal",[["No","Nama"].concat(T)].concat(R.map(x=>[x.i+1,x.s.nama].concat(T.map(tt=>{const a=A.find(a=>a.tanggal==tt&&String(a.nisn)==String(x.s.key));return a?a.status:""}))))]]);
   }
   else if(d.g=="jnew"){jed={id:"",hari:0,mulai:"07:00",selesai:"07:45",kelas:cls,mapel:"Informatika",ruang:""};gView()}
   else if(d.jed){jed=JSON.parse(JSON.stringify(G.jadwal.find(j=>j.id==d.jed)));gView()}
