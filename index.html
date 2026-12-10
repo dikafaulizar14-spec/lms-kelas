@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LMS Kelas</title>
+<script src="config.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -91,17 +92,17 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--o);outline-offse
 <body>
 <div id="app"></div>
 <script>
-// Tempel alamat Web App (berakhiran /exec) dari Apps Script di bawah ini
-const API="PASTE_ALAMAT_WEB_APP_DI_SINI";
-// Nama dan sekolah yang tampil di panel guru (boleh diubah)
-const GURU={nama:"Pak Dika",sekolah:"SMA Negeri 2 Banda Aceh"};
+// Alamat server dan nama guru dibaca dari file config.js (satu folder dengan index.html)
+const CFG=window.LMS_CONFIG||{},API=CFG.API||"";
+const GURU={nama:CFG.NAMA||"Guru",sekolah:CFG.SEKOLAH||"Sekolah"};
 
 const $=id=>document.getElementById(id),app=$("app");
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 async function call(o){
-  if(API.indexOf("PASTE")==0)throw new Error("Alamat Web App belum diisi di file ini");
+  if(!window.LMS_CONFIG)throw new Error("File config.js belum ada di GitHub. Unggah config.js ke folder yang sama dengan index.html");
+  if(!API||API.indexOf("PASTE")==0)throw new Error("Alamat Web App belum diisi di config.js");
   document.body.style.cursor="progress";
   try{
     const r=await fetch(API,{method:"POST",body:JSON.stringify(o)});let j;
