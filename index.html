@@ -7,7 +7,6 @@
 <script src="config.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
 :root{--bg:#eaeef5;--c:#fff;--t:#1d2b45;--m:#6b778c;--n:#1d3a63;--o:#f5a623;--l:#e3e8ef;--side:#16284a}
 @media(prefers-color-scheme:dark){:root{--bg:#0f1624;--c:#18223a;--t:#e8edf6;--m:#93a0b8;--n:#5b8fd6;--l:#27334f;--side:#0b1220}}
@@ -64,7 +63,7 @@ svg{width:100%;height:auto;display:block}svg text{fill:var(--m);font-size:10px}s
 .pg{margin:0 0 12px}.pb{height:8px;background:var(--l);border-radius:6px;margin-top:10px;overflow:hidden}.pb i{display:block;height:100%;background:var(--o);border-radius:6px}
 .g2.e{grid-template-columns:1fr 1fr}
 @media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.g2,.g2.e{grid-template-columns:1fr}}
-@media(max-width:820px){.shell{grid-template-columns:1fr}.side{position:static;min-height:0;flex-direction:row;align-items:center;overflow-x:auto;padding:10px}.prof{display:none}.side nav{display:flex;gap:4px}.nv{white-space:nowrap;width:auto}.sfoot{margin:0 0 0 auto;padding:0;border:0;display:flex}.kc{flex:1 1 100%}}
+@media(max-width:820px){.shell{grid-template-columns:1fr}.side{position:static;min-height:0;flex-direction:row;align-items:center;overflow-x:auto;padding:10px}.prof{display:none}.side nav{display:flex;gap:4px}.nv{white-space:nowrap;width:auto}.sfoot{margin:0 0 0 auto;padding:0;border:0;display:flex}.kc{flex:1 1 100%;flex-wrap:wrap}.kc select{max-width:none;flex:1 1 90px}.kc input{min-width:0;flex:2 1 120px}}
 
 .login{display:grid;grid-template-columns:1.05fr 1fr;min-height:calc(100vh - 28px);border-radius:20px;overflow:hidden;background:var(--c);box-shadow:0 20px 50px rgba(20,40,80,.16)}
 .hero{background:var(--side);color:#fff;position:relative;padding:40px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;overflow:hidden}
@@ -87,12 +86,37 @@ svg{width:100%;height:auto;display:block}svg text{fill:var(--m);font-size:10px}s
 .sm{font-size:13px}.fm .er{min-height:20px;margin:12px auto 0;font-size:14px}
 input:focus,textarea:focus,select:focus{outline:2px solid var(--o);outline-offset:0;border-color:transparent}
 @media(max-width:820px){.login{grid-template-columns:1fr;min-height:0}.hero{padding:24px;gap:16px}.hc h1{font-size:22px;margin:6px 0 0}.hc ul{display:none}.hero .deco{width:260px;height:260px;right:-100px;bottom:-150px}.fm{padding:26px 22px 30px}.seg{margin-bottom:22px}}
+
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--o);z-index:99;opacity:0;transition:opacity .2s}
+#bar.on{width:88%;opacity:1;transition:width 9s cubic-bezier(.1,.7,.2,1),opacity .2s}
+.ac{text-align:right;white-space:nowrap}
+.row label{flex:1;min-width:150px}.pf{border:1px solid var(--l);border-radius:10px;padding:14px 16px;margin:12px 0}.pf h3{margin:0 0 6px}
+.mt{border-left:4px solid var(--o);padding:20px}
+.mh{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.ti{width:44px;height:44px;border-radius:12px;background:var(--bg);color:var(--n);display:grid;place-items:center;flex:none}
+.mh h3{margin:0 0 3px;font-size:18px;line-height:1.3}
+.nw{font-style:normal;background:var(--o);color:#fff;border-radius:10px;padding:1px 8px;font-size:11px;font-weight:700;margin-left:4px}
+.mb{font-size:15.5px;line-height:1.75}.mb p{margin:0 0 12px}.mb ul,.mb ol{margin:0 0 12px;padding-left:22px}.mb li{margin:4px 0}.mb h4{margin:18px 0 8px;font-size:16px;color:var(--n)}.mb a{word-break:break-all}
+.bl{display:inline-block;margin-top:6px;background:var(--n);color:#fff;text-decoration:none;font-weight:600;padding:10px 18px;border-radius:8px}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fi{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.sp{display:inline-block;width:16px;height:16px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-3px;margin-right:9px}
+.b:disabled{opacity:.85;cursor:progress;filter:none}
+.fi{animation:fi .45s cubic-bezier(.2,.7,.2,1) both}
+.splash{min-height:70vh;display:grid;place-content:center;justify-items:center;gap:16px;text-align:center}
+.splash .logo{width:56px;height:56px;border-radius:16px}.sp2{width:34px;height:34px;border:3px solid var(--l);border-top-color:var(--o);border-radius:50%;animation:spin .8s linear infinite}
+@media(prefers-reduced-motion:reduce){.fi{animation:none}}
+@media(max-width:820px){.deco .dot{display:none}}
+.wr{border-left:4px solid #d64545}.wr b{color:#d64545}
 </style>
 </head>
 <body>
+<div id="bar"></div>
 <div id="app"></div>
 <script>
 // Alamat server dan nama guru dibaca dari file config.js (satu folder dengan index.html)
+const VER_KLIEN=8;
 const CFG=window.LMS_CONFIG||{},API=CFG.API||"";
 const GURU={nama:CFG.NAMA||"Guru",sekolah:CFG.SEKOLAH||"Sekolah"};
 
@@ -100,34 +124,47 @@ const $=id=>document.getElementById(id),app=$("app");
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+let inflight=0;
+function bar(d){inflight+=d;const b=$("bar");if(b)b.className=inflight>0?"on":""}
 async function call(o){
   if(!window.LMS_CONFIG)throw new Error("File config.js belum ada di GitHub. Unggah config.js ke folder yang sama dengan index.html");
   if(!API||API.indexOf("PASTE")==0)throw new Error("Alamat Web App belum diisi di config.js");
-  document.body.style.cursor="progress";
+  bar(1);
   try{
     const r=await fetch(API,{method:"POST",body:JSON.stringify(o)});let j;
     try{j=await r.json()}catch(e){throw new Error("Server tidak merespons. Periksa deploy Apps Script")}
     if(!j.ok)throw new Error(j.err||"Gagal");return j;
-  }finally{document.body.style.cursor=""}
+  }finally{bar(-1)}
 }
 let mt;function say(t,bad){const m=$("msg");if(!m)return;m.textContent=t;m.className=bad?"er":"ok";clearTimeout(mt);mt=setTimeout(()=>{if($("msg"))$("msg").textContent=""},7000)}
-function rows2xlsx(name,sheets){if(typeof XLSX=="undefined"){say("Pustaka Excel belum termuat. Periksa koneksi internet",1);return}const wb=XLSX.utils.book_new();sheets.forEach(s=>XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(s[1]),s[0]));XLSX.writeFile(wb,name)}
+async function needX(){
+  if(window.XLSX)return;
+  await new Promise((ok,no)=>{const e=document.createElement("script");e.src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";e.onload=ok;e.onerror=()=>no(new Error("Gagal memuat pustaka Excel. Periksa koneksi internet"));document.head.appendChild(e)});
+}
+async function rows2xlsx(name,sheets){
+  try{await needX()}catch(e){say(e.message,1);return}
+  const wb=XLSX.utils.book_new();sheets.forEach(x=>XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(x[1]),x[0]));XLSX.writeFile(wb,name);
+}
 
 /* ================= SISWA ================= */
 let me=null,D=null,tab="Materi",open=null,armed=null,det={};
 const CAP='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/><path d="M22 9v6"/></svg>';
-const DECO='<svg class="deco" viewBox="0 0 440 440" fill="none" aria-hidden="true"><circle cx="220" cy="220" r="210" stroke="rgba(255,255,255,.10)" stroke-width="2"/><circle cx="220" cy="220" r="150" stroke="rgba(255,255,255,.12)" stroke-width="2"/><circle cx="220" cy="220" r="90" stroke="rgba(255,255,255,.14)" stroke-width="2"/><circle cx="96" cy="108" r="13" fill="#f5a623"/><circle cx="262" cy="338" r="7" fill="rgba(255,255,255,.55)"/></svg>';
+const DECO='<svg class="deco" viewBox="0 0 440 440" fill="none" aria-hidden="true"><circle cx="220" cy="220" r="210" stroke="rgba(255,255,255,.10)" stroke-width="2"/><circle cx="220" cy="220" r="150" stroke="rgba(255,255,255,.12)" stroke-width="2"/><circle cx="220" cy="220" r="90" stroke="rgba(255,255,255,.14)" stroke-width="2"/><circle class="dot" cx="96" cy="108" r="13" fill="#f5a623"/><circle cx="262" cy="338" r="7" fill="rgba(255,255,255,.55)"/></svg>';
 function loginShell(guru,form){
   const f=guru?["Kelola siswa, absensi, dan jadwal","Susun materi, soal, dan tugas","Pantau nilai dalam satu panel"]:["Materi dan latihan kapan saja","Ulangan dan tugas sesuai jadwal","Pantau nilai dan progres belajar"];
   return `<div class="login"><section class="hero">${DECO}<div class="brand"><span class="logo">${CAP}</span><b>LMS Kelas</b></div><div class="hc"><small>${esc(GURU.sekolah)}</small><h1>${guru?"Panel guru yang rapi dan ringkas":"Belajar jadi lebih mudah, di mana saja"}</h1><ul>${f.map(x=>`<li>${x}</li>`).join("")}</ul></div></section><section class="fm"><div class="seg"><a href="#" class="${guru?"":"on"}">Siswa</a><a href="#guru" class="${guru?"on":""}">Guru</a></div>${form}</section></div>`;
 }
+function busyForm(on,txt){const b=$("go");if(!b)return;b.disabled=on;b.innerHTML=on?'<span class="sp"></span>'+(txt||"Memeriksa..."):"Masuk";app.querySelectorAll("input").forEach(i=>i.disabled=on)}
+function enter(){app.classList.remove("fi");void app.offsetWidth;app.classList.add("fi")}
+function splash(){app.innerHTML=`<div class="splash"><span class="logo">${CAP}</span><div class="sp2"></div><p class="mu">Memuat data...</p></div>`}
+function warm(){if(window.LMS_CONFIG&&API&&API.indexOf("PASTE")!=0){try{fetch(API,{mode:"no-cors"}).catch(()=>{})}catch(e){}}}
 function enterGo(){app.querySelectorAll("input").forEach(i=>i.onkeydown=e=>{if(e.key=="Enter")$("go").click()})}
 function sLogin(err,k){
   app.innerHTML=loginShell(false,`<h2>Selamat datang</h2><p class="mu">Masuk dengan NISN atau NIS dan nama lengkap sesuai data sekolah.</p><label class="fld">NISN atau NIS<input id="n1" placeholder="Contoh: 0012345678" inputmode="numeric" autocomplete="off" value="${esc(k?k.nisn:"")}"></label><label class="fld">Nama lengkap<input id="n2" placeholder="Nama sesuai data sekolah" autocomplete="off" value="${esc(k?k.nama:"")}"></label><button class="b wide" id="go">Masuk</button><p class="er" role="alert">${esc(err||"")}</p><p class="mu sm">Tidak bisa masuk? Hubungi guru kelas Anda.</p>`);
-  $("go").onclick=()=>{me={nisn:$("n1").value.trim(),nama:$("n2").value.trim()};sLoad()};enterGo();
+  $("go").onclick=()=>{me={nisn:$("n1").value.trim(),nama:$("n2").value.trim()};busyForm(true);sLoad()};enterGo();
 }
 async function sLoad(){
-  try{D=await call({a:"login",...me});sessionStorage.setItem("me",JSON.stringify(me));sView()}
+  try{D=await call({a:"login",...me});sessionStorage.setItem("me",JSON.stringify(me));sView();enter()}
   catch(e){const k=me;me=null;sessionStorage.removeItem("me");sLogin(e.message,k)}
 }
 function sView(){
@@ -140,22 +177,38 @@ function sList(tp){
   const L=D.k.filter(x=>x.tipe==tp);
   return L.length?L.map(sCard).join(""):`<p class="mu">Belum ada ${tp} yang tersedia saat ini.</p>`;
 }
+const ICON={
+ materi:'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>',
+ latihan:'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',
+ ulangan:'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+ tugas:'<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.5l-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l9-9a3.7 3.7 0 0 1 5.2 5.2l-9 9a1.8 1.8 0 0 1-2.6-2.6l8.2-8.2"/></svg>'};
+function fmt(t){
+  const U=x=>esc(x).replace(/(https:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
+  return String(t||"").split(/\n\s*\n/).map(b=>{
+    const L=b.split("\n").map(x=>x.trim()).filter(Boolean);if(!L.length)return"";
+    if(L.every(x=>/^[-*]\s+/.test(x)))return"<ul>"+L.map(x=>"<li>"+U(x.replace(/^[-*]\s+/,""))+"</li>").join("")+"</ul>";
+    if(L.every(x=>/^\d+[.)]\s+/.test(x)))return"<ol>"+L.map(x=>"<li>"+U(x.replace(/^\d+[.)]\s+/,""))+"</li>").join("")+"</ol>";
+    if(L.length==1&&/^#{1,3}\s+/.test(L[0]))return"<h4>"+U(L[0].replace(/^#+\s+/,""))+"</h4>";
+    return"<p>"+L.map(U).join("<br>")+"</p>";
+  }).join("");
+}
 function sCard(x){
-  const head=`<h3>${esc(x.judul)}</h3><small class="mu">Tersedia sejak ${esc(x.tampil)}${x.tutup?(x.tipe=="tugas"?", batas kumpul ":", ditutup ")+esc(x.tutup):""}</small>`;
-  const link=/^https:\/\//.test(x.tautan||"")?`<p><a href="${esc(x.tautan)}" target="_blank" rel="noopener">Buka tautan</a></p>`:"";
-  if(x.tipe=="materi")return `<div class="c">${head}${x.isi?`<p class="pre">${esc(x.isi)}</p>`:""}${link}</div>`;
+  const d3=new Date(Date.now()-3*864e5-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10),baru=x.tampil>=d3;
+  const head=`<header class="mh"><span class="ti">${ICON[x.tipe]}</span><div><h3>${esc(x.judul)}</h3><small class="mu">Dibagikan ${tglID(x.tampil)}${baru?' <em class="nw">Baru</em>':""}${x.tutup?", "+(x.tipe=="tugas"?"batas kumpul ":"ditutup ")+tglID(x.tutup):""}</small></div></header>`;
+  const link=/^https:\/\//.test(x.tautan||"")?`<a class="bl" href="${esc(x.tautan)}" target="_blank" rel="noopener">${x.tipe=="materi"?"Buka materi":"Buka tautan"}</a>`:"";
+  if(x.tipe=="materi")return `<div class="c mt">${head}${x.isi?`<div class="mb">${fmt(x.isi)}</div>`:""}${link}</div>`;
   if(x.tipe=="tugas"){
     const t=D.t.find(t=>t.kid==x.id),late=x.tutup&&today()>x.tutup;
-    return `<div class="c">${head}${x.isi?`<p class="pre">${esc(x.isi)}</p>`:""}${link}${late?'<p class="er">Batas pengumpulan sudah lewat. Pengumpulan ditandai terlambat.</p>':""}${t?`<p class="ok">Dikumpulkan ${esc(String(t.waktu).replace("T"," "))}</p>${t.nilai!==""?`<p><b>Nilai: ${esc(t.nilai)}</b>${t.catatan?`. Catatan guru: ${esc(t.catatan)}`:""}</p>`:'<p class="mu">Belum dinilai.</p>'}`:""}<textarea id="tt${x.id}" rows="5" maxlength="3000" placeholder="Tulis jawaban atau penjelasan tugas">${esc(t?t.teks:"")}</textarea><input id="tl${x.id}" placeholder="Tautan hasil kerja (https://...), opsional" value="${esc(t?t.tautan:"")}"><button class="b" data-tug="${x.id}">${t?"Kirim ulang":"Kumpulkan"}</button></div>`;
+    return `<div class="c mt">${head}${x.isi?`<div class="mb">${fmt(x.isi)}</div>`:""}${link}${late?'<p class="er">Batas pengumpulan sudah lewat. Pengumpulan ditandai terlambat.</p>':""}${t?`<p class="ok">Dikumpulkan ${esc(String(t.waktu).replace("T"," "))}</p>${t.nilai!==""?`<p><b>Nilai: ${esc(t.nilai)}</b>${t.catatan?`. Catatan guru: ${esc(t.catatan)}`:""}</p>`:'<p class="mu">Belum dinilai.</p>'}`:""}<textarea id="tt${x.id}" rows="5" maxlength="3000" placeholder="Tulis jawaban atau penjelasan tugas">${esc(t?t.teks:"")}</textarea><input id="tl${x.id}" placeholder="Tautan hasil kerja (https://...), opsional" value="${esc(t?t.tautan:"")}"><button class="b" data-tug="${x.id}">${t?"Kirim ulang":"Kumpulkan"}</button></div>`;
   }
   const hs=D.h.filter(h=>h.kid==x.id);
-  if(x.tipe=="ulangan"&&hs.length)return `<div class="c">${head}<p class="ok">Sudah dikerjakan. Nilai: ${esc(hs[0].nilai)} (${esc(hs[0].benar)}/${esc(hs[0].total)} benar)</p></div>`;
-  if(x.tipe=="ulangan"&&x.tutup&&x.tutup<today())return `<div class="c">${head}<p class="er">Ulangan sudah ditutup.</p></div>`;
+  if(x.tipe=="ulangan"&&hs.length)return `<div class="c mt">${head}<p class="ok">Sudah dikerjakan. Nilai: ${esc(hs[0].nilai)} (${esc(hs[0].benar)}/${esc(hs[0].total)} benar)</p></div>`;
+  if(x.tipe=="ulangan"&&x.tutup&&x.tutup<today())return `<div class="c mt">${head}<p class="er">Ulangan sudah ditutup.</p></div>`;
   let extra="";
   if(x.tipe=="latihan"&&hs.length)extra=`<p class="mu">Nilai terbaik: ${Math.max(...hs.map(h=>+h.nilai))} (${hs.length}x mencoba)</p>`;
   if(det[x.id]){const r=det[x.id];extra+=`<p class="ok">Nilai: ${r.nilai} (${r.benar}/${r.total} benar)</p>`+r.detail.map((d,i)=>`<p class="${d.ok?"ok":"er"}">${i+1}. ${d.ok?"Benar":"Salah, jawaban: "+"ABCDE"[d.kunci]+". "+esc(x.soal[i].o[d.kunci])}</p>`).join("")}
-  if(open!=x.id)return `<div class="c">${head}${extra}<p class="mu">${x.soal.length} soal pilihan ganda${x.tipe=="ulangan"?". Hanya bisa dikerjakan satu kali.":""}</p><button class="b" data-open="${x.id}">${x.tipe=="ulangan"?"Mulai ulangan":"Kerjakan"}</button></div>`;
-  return `<div class="c">${head}${x.soal.map((q,i)=>`<div><p>${i+1}. ${esc(q.q)}</p>${q.o.map((o,j)=>`<label class="o"><input type="radio" name="q${i}" value="${j}"> ${"ABCDE"[j]}. ${esc(o)}</label>`).join("")}</div>`).join("")}<button class="b" data-send="${x.id}">Kirim jawaban</button> <button class="lk" data-open="">Batal</button></div>`;
+  if(open!=x.id)return `<div class="c mt">${head}${extra}<p class="mu">${x.soal.length} soal pilihan ganda${x.tipe=="ulangan"?". Hanya bisa dikerjakan satu kali.":""}</p><button class="b" data-open="${x.id}">${x.tipe=="ulangan"?"Mulai ulangan":"Kerjakan"}</button></div>`;
+  return `<div class="c mt">${head}${x.soal.map((q,i)=>`<div><p>${i+1}. ${esc(q.q)}</p>${q.o.map((o,j)=>`<label class="o"><input type="radio" name="q${i}" value="${j}"> ${"ABCDE"[j]}. ${esc(o)}</label>`).join("")}</div>`).join("")}<button class="b" data-send="${x.id}">Kirim jawaban</button> <button class="lk" data-open="">Batal</button></div>`;
 }
 function sNilai(){
   const r=D.k.filter(x=>x.tipe!="materi").map(x=>{
@@ -165,17 +218,26 @@ function sNilai(){
     return `<tr><td class="cap">${esc(x.tipe)}</td><td>${esc(x.judul)}</td><td>${esc(v)}</td></tr>`}).join("");
   return r?`<div class="c sc"><table><tr><th>Jenis</th><th>Judul</th><th>Nilai</th></tr>${r}</table></div>`:'<p class="mu">Belum ada nilai.</p>';
 }
+let sBusy=false;
 async function sKirim(id){
+  if(sBusy)return;
   const x=D.k.find(k=>k.id==id);
   const j=x.soal.map((q,i)=>{const r=document.querySelector(`input[name=q${i}]:checked`);return r?+r.value:-1});
   if(x.tipe=="ulangan"&&armed!=id){armed=id;document.querySelector(`[data-send="${id}"]`).textContent="Yakin kirim? Tidak bisa diulang. Tekan lagi";return}
   try{
-    const r=await call({a:"kirim",...me,id,j});armed=null;open=null;if(x.tipe=="latihan")det[id]=r;
-    D=await call({a:"login",...me});sView();say(x.tipe=="ulangan"?`Jawaban terkirim. Nilai: ${r.nilai}`:"Latihan dinilai");
-  }catch(e){armed=null;say(e.message,1)}
+    sBusy=true;const r=await call({a:"kirim",...me,id,j});armed=null;open=null;if(x.tipe=="latihan")det[id]=r;
+    D.h.push({kid:id,nilai:String(r.nilai),benar:String(r.benar),total:String(r.total),waktu:new Date().toISOString().slice(0,16)});
+    sView();say(x.tipe=="ulangan"?`Jawaban terkirim. Nilai: ${r.nilai}`:"Latihan dinilai");
+  }catch(e){armed=null;say(e.message,1)}finally{sBusy=false}
 }
 async function sTugas(id){
-  try{await call({a:"tugas",...me,id,teks:$("tt"+id).value,tautan:$("tl"+id).value.trim()});D=await call({a:"login",...me});sView();say("Tugas terkumpul")}
+  try{
+    const teks=$("tt"+id).value,tautan=$("tl"+id).value.trim();
+    await call({a:"tugas",...me,id,teks,tautan});
+    const w=new Date().toISOString().slice(0,16),i=D.t.findIndex(t=>t.kid==id),o=i>=0?D.t[i]:{nilai:"",catatan:""};
+    const r={kid:id,waktu:w,teks:teks.slice(0,3000),tautan,nilai:o.nilai,catatan:o.catatan};
+    if(i>=0)D.t[i]=r;else D.t.push(r);
+    sView();say("Tugas terkumpul")}
   catch(e){say(e.message,1)}
 }
 
@@ -183,27 +245,44 @@ async function sTugas(id){
 let pw="",rem=false,G=null,cls="",extra=[],gtab="Beranda",ed=null,nk="";
 function gLogin(err){
   app.innerHTML=loginShell(true,`<h2>Masuk guru</h2><p class="mu">Gunakan sandi guru yang diatur di Code.gs.</p><label class="fld">Sandi<div class="pwr"><input id="pw" type="password" placeholder="Sandi guru" autocomplete="current-password"><button type="button" id="eye">Tampilkan</button></div></label><label class="rm"><input type="checkbox" id="rem"> Ingat di perangkat ini</label><button class="b wide" id="go">Masuk</button><p class="er" role="alert">${esc(err||"")}</p><p class="mu sm">Hanya untuk guru. Siswa masuk lewat halaman siswa.</p>`);
-  $("go").onclick=()=>{pw=$("pw").value;rem=$("rem").checked;gLoad()};
+  $("go").onclick=()=>{pw=$("pw").value;rem=$("rem").checked;busyForm(true,"Masuk...");gLoad()};
   $("eye").onclick=()=>{const p=$("pw"),h=p.type=="password";p.type=h?"text":"password";$("eye").textContent=h?"Sembunyikan":"Tampilkan"};enterGo();
 }
 async function gLoad(msg){
-  try{G=await call({a:"g_data",pw});abK="";sessionStorage.setItem("pw",pw);if(rem)localStorage.setItem("pw",pw);if(!KL().includes(cls))cls=KL()[0]||"";gView();if(msg)say(msg)}
+  try{const first=!G;G=await call({a:"g_data",pw});abK="";sessionStorage.setItem("pw",pw);if(rem)localStorage.setItem("pw",pw);if(!KL().includes(cls))cls=KL()[0]||"";gView();if(first)enter();if(msg)say(msg)}
   catch(e){if(G)say(e.message,1);else{sessionStorage.removeItem("pw");localStorage.removeItem("pw");gLogin(e.message)}}
 }
-async function gDo(o,msg){try{await call({pw,...o});await gLoad(msg)}catch(e){say(e.message,1)}}
+async function gDo(o,msg,local){
+  if(local){
+    local();$("body").innerHTML=gBody();say(msg);
+    try{await call({pw,...o})}catch(e){await gLoad();say(e.message+" Data dimuat ulang dari server.",1)}
+    return;
+  }
+  try{await call({pw,...o});await gLoad(msg)}catch(e){say(e.message,1)}
+}
 const KL=()=>[...new Set([...G.siswa.map(s=>s.kelas),...G.konten.map(k=>k.kelas),...extra])].filter(Boolean).sort();
 function gView(){
   const T=["Beranda","Siswa","Materi & Soal","Absensi","Jadwal","Nilai"],n=new Date(),ini=GURU.nama.split(" ").filter(Boolean).slice(-2).map(w=>w[0].toUpperCase()).join("");
-  app.innerHTML=`<div class="shell"><aside class="side"><div class="prof"><div class="av">${esc(ini)}</div><b>${esc(GURU.nama)}</b><small>${esc(GURU.sekolah)}</small></div><nav>${T.map(t=>`<button class="nv${t==gtab?" on":""}" data-gt="${t}">${t}</button>`).join("")}</nav><div class="sfoot"><button class="nv" data-g="rf">Muat ulang</button><button class="nv" data-g="out">Keluar</button></div></aside><main class="main"><div class="top"><div><h1>${gtab=="Beranda"?"Dashboard Guru":gtab}</h1><small class="mu">${HRN[(n.getDay()+6)%7]}, ${n.getDate()} ${BLN[n.getMonth()]} ${n.getFullYear()}</small></div><div class="row kc"><select id="kls">${KL().map(k=>`<option${k==cls?" selected":""}>${esc(k)}</option>`).join("")}</select><input id="nk" placeholder="Kelas baru"><button class="b s" data-g="nk">Tambah</button></div></div><p id="msg"></p><div id="body">${gBody()}</div></main></div>`;
+  app.innerHTML=`<div class="shell"><aside class="side"><div class="prof"><div class="av">${esc(ini)}</div><b>${esc(GURU.nama)}</b><small>${esc(GURU.sekolah)}</small></div><nav>${T.map(t=>`<button class="nv${t==gtab?" on":""}" data-gt="${t}">${t}</button>`).join("")}</nav><div class="sfoot"><button class="nv" data-g="rf">Muat ulang</button><button class="nv" data-g="out">Keluar</button></div></aside><main class="main"><div class="top"><div><h1>${gtab=="Beranda"?"Dashboard Guru":gtab}</h1><small class="mu">${HRN[(n.getDay()+6)%7]}, ${n.getDate()} ${BLN[n.getMonth()]} ${n.getFullYear()}</small></div><div class="row kc"><select id="kls">${KL().map(k=>`<option${k==cls?" selected":""}>${esc(k)}</option>`).join("")}</select><input id="nk" placeholder="Kelas baru"><button class="b s" data-g="nk">Tambah</button></div></div>${(G.versi||0)>=VER_KLIEN?"":`<div class="c wr"><b>Server belum diperbarui.</b> Kode Apps Script Bapak masih versi lama (v${G.versi||1}, seharusnya v${VER_KLIEN}). Tempel Code.gs terbaru, lalu pilih Deploy, Manage deployments, ikon pensil, Version: New version, Deploy. Selama itu belum dilakukan, sebagian fitur (termasuk login memakai NIS) tidak berfungsi.</div>`}<p id="msg"></p><div id="body">${gBody()}</div></main></div>`;
+}
+let sq="",sed=null;
+function sRows(){
+  const L=G.siswa.filter(x=>x.kelas==cls),V=L.filter(x=>!sq||(x.nama+" "+x.nis+" "+x.nisn).toLowerCase().includes(sq));
+  return `<tr><th><input type="checkbox" id="all"></th><th>No</th><th>NIS</th><th>NISN</th><th>Nama</th><th>L/P</th><th></th></tr>`+V.map(x=>`<tr><td><input type="checkbox" class="ck" value="${esc(x.key)}"></td><td>${L.indexOf(x)+1}</td><td>${esc(x.nis)||"-"}</td><td>${esc(x.nisn)||"-"}</td><td>${esc(x.nama)}</td><td>${esc(x.jk)}</td><td class="ac"><button class="b s" data-se="${esc(x.key)}">Ubah</button> <button class="b s dn" data-sd="${esc(x.key)}">Hapus</button></td></tr>`).join("")+(V.length?"":'<tr><td colspan="7" class="mu">Tidak ada siswa yang cocok.</td></tr>');
+}
+function sForm(){
+  const x=sed;
+  return `<div class="pf"><h3>${x.lama?"Ubah data siswa":"Tambah siswa"}</h3><p class="er" id="serr"></p><div class="row"><label>NIS<input id="fn" value="${esc(x.nis)}"></label><label>NISN<input id="fb" value="${esc(x.nisn)}"></label></div><div class="row"><label style="flex:3">Nama lengkap<input id="fm" value="${esc(x.nama)}"></label><label>L/P<select id="fj"><option${x.jk=="L"?" selected":""}>L</option><option${x.jk=="P"?" selected":""}>P</option></select></label></div><button class="b" data-g="ssave">Simpan</button> <button class="lk" data-g="scancel">Batal</button></div>`;
 }
 function gSiswa(){
-  const L=G.siswa.filter(s=>s.kelas==cls);
-  return `<div class="c"><div class="row"><button class="b" data-g="addf">+ Siswa</button><label class="b s fl">Impor Excel/CSV<input type="file" id="fi" accept=".xlsx,.xls,.csv" hidden></label><button class="b s" data-g="paste">Tempel data</button><button class="b s" data-g="dls">Unduh Excel</button><button class="b s dn" data-g="dels">Hapus terpilih</button></div><div id="pnl"></div><p class="mu">${L.length} siswa di kelas ${esc(cls)}. Kolom impor: NIS, NISN, Nama, L/P. Siswa boleh hanya punya NIS atau NISN, dan bisa masuk dengan salah satunya.</p><div class="sc"><table><tr><th><input type="checkbox" id="all"></th><th>No</th><th>NIS</th><th>NISN</th><th>Nama</th><th>L/P</th></tr>${L.map((s,i)=>`<tr><td><input type="checkbox" class="ck" value="${esc(s.key)}"></td><td>${i+1}</td><td>${esc(s.nis)||"-"}</td><td>${esc(s.nisn)||"-"}</td><td>${esc(s.nama)}</td><td>${esc(s.jk)}</td></tr>`).join("")}</table></div></div>`;
+  const L=G.siswa.filter(x=>x.kelas==cls);
+  return `<div class="c"><div class="row"><button class="b" data-g="addf">+ Siswa</button><label class="b s fl" style="flex:none;min-width:0">Impor Excel/CSV<input type="file" id="fi" accept=".xlsx,.xls,.csv" hidden></label><button class="b s" data-g="paste">Tempel data</button><button class="b s" data-g="dls">Unduh Excel</button><button class="b s" data-g="uji">Uji login siswa</button><button class="b s dn" data-g="dels">Hapus terpilih</button></div><div id="pnl">${sed?sForm():""}</div><div class="row" style="margin:12px 0"><input id="cs" placeholder="Cari nama, NIS, atau NISN" value="${esc(sq)}"><span class="mu">${L.length} siswa di kelas ${esc(cls)}${L.some(x=>!x.nis)?`. Tanpa NIS: ${L.filter(x=>!x.nis).length}`:""}${L.some(x=>!x.nisn)?`. Tanpa NISN: ${L.filter(x=>!x.nisn).length}`:""}</span></div><p class="mu sm">Kolom impor: NIS, NISN, Nama, L/P. Siswa boleh hanya punya NIS atau NISN, dan bisa masuk dengan salah satunya.</p><div class="sc"><table id="stb">${sRows()}</table></div></div>`;
 }
 function parseRows(rows){
   rows=rows.filter(r=>r.some(c=>String(c).trim()));if(!rows.length)return[];
-  const lo=rows[0].map(c=>String(c).trim().toLowerCase()),f=re=>lo.findIndex(x=>re.test(x));
-  let i={nis:f(/^nis$/),nisn:f(/^nisn$/),nama:f(/^nama( siswa)?$/),jk:f(/^(l\/p|jk|jenis kelamin)$/)},st=1;
+  const NM=/^nama( siswa| peserta didik| lengkap)?$/,hi=rows.slice(0,8).findIndex(r=>r.some(c=>NM.test(String(c).trim().toLowerCase())));
+  const lo=(hi>=0?rows[hi]:rows[0]).map(c=>String(c).trim().toLowerCase()),f=re=>lo.findIndex(x=>re.test(x));
+  let i={nis:f(/^(nis|nipd|nis lokal|no\.? ?induk( siswa)?|nomor induk( siswa)?)$/),nisn:f(/^nisn$/),nama:f(NM),jk:f(/^(l\/p|jk|jenis kelamin|kelamin)$/)},st=hi>=0?hi+1:1;
   if(i.nama<0)i.nama=f(/nama/);
   if(i.nama<0||(i.nisn<0&&i.nis<0)){i={nis:0,nisn:1,nama:2,jk:3};st=0}
   const g=(r,j)=>j<0?"":String(r[j]==null?"":r[j]).trim();
@@ -211,7 +290,8 @@ function parseRows(rows){
 }
 function simpanSiswa(list){
   if(!list.length)return say("Tidak ada baris yang terbaca. Pastikan Nama dan NIS atau NISN terisi",1);
-  gDo({a:"g_siswa_simpan",kelas:cls,rows:list},list.length+" siswa disimpan");
+  const tn=list.filter(x=>!x.nis).length,tb=list.filter(x=>!x.nisn).length;
+  gDo({a:"g_siswa_simpan",kelas:cls,rows:list},list.length+" siswa disimpan"+(tn?`. ${tn} tanpa NIS`:"")+(tb?`. ${tb} tanpa NISN`:""));
 }
 function soalText(x){return x.soal.map(q=>q.q+"\n"+q.o.map((o,j)=>"ABCDE"[j]+". "+o).join("\n")+"\nJawaban: "+"ABCDE"[q.a]).join("\n\n")}
 function pq(t){
@@ -230,7 +310,7 @@ function gKonten(){
 }
 function edForm(){
   const x=ed,tg=x.tipe=="tugas",q=x.tipe=="latihan"||x.tipe=="ulangan";
-  return `<h3>${x.id?"Ubah":"Tambah"} ${x.tipe}</h3><p class="er" id="eerr"></p><label>Judul<input id="ej" value="${esc(x.judul)}"></label><label>Tampil mulai tanggal<input type="date" id="et" value="${esc(x.tampil)}"></label>${x.tipe=="ulangan"||tg?`<label>${tg?"Batas pengumpulan":"Ditutup tanggal"} (opsional)<input type="date" id="eu" value="${esc(x.tutup)}"></label>`:""}${q?`<label>Soal pilihan ganda. Pisahkan soal dengan baris kosong, tulis pilihan A. B. C. D., lalu baris Jawaban: B<textarea id="eq" rows="12">${esc(soalText(x))}</textarea></label>`:`<label>${tg?"Instruksi tugas":"Isi materi"}<textarea id="ei" rows="6">${esc(x.isi)}</textarea></label><label>Tautan (opsional, diawali https://)<input id="el" value="${esc(x.tautan)}"></label>`}<button class="b" data-g="saveK">Simpan</button> <button class="lk" data-g="cancelK">Batal</button>`;
+  return `<h3>${x.id?"Ubah":"Tambah"} ${x.tipe}</h3><p class="er" id="eerr"></p><label>Judul<input id="ej" value="${esc(x.judul)}"></label><label>Tampil mulai tanggal<input type="date" id="et" value="${esc(x.tampil)}"></label>${x.tipe=="ulangan"||tg?`<label>${tg?"Batas pengumpulan":"Ditutup tanggal"} (opsional)<input type="date" id="eu" value="${esc(x.tutup)}"></label>`:""}${q?`<label>Soal pilihan ganda. Pisahkan soal dengan baris kosong, tulis pilihan A. B. C. D., lalu baris Jawaban: B<textarea id="eq" rows="12">${esc(soalText(x))}</textarea></label>`:`<label>${tg?"Instruksi tugas":"Isi materi"} <span class="mu">(pisahkan paragraf dengan baris kosong. Awali baris dengan - untuk daftar, 1. untuk daftar bernomor, # untuk subjudul. Tautan https otomatis bisa diklik)</span><textarea id="ei" rows="6">${esc(x.isi)}</textarea></label><label>Tautan (opsional, diawali https://)<input id="el" value="${esc(x.tautan)}"></label>`}<button class="b" data-g="saveK">Simpan</button> <button class="lk" data-g="cancelK">Batal</button>`;
 }
 function saveK(){
   const x=ed,err=t=>{$("eerr").textContent=t},j=$("ej").value.trim(),tm=$("et").value,tu=$("eu")?$("eu").value:"";
@@ -246,8 +326,9 @@ function saveK(){
     if(tl&&tl.indexOf("https://")!=0)return err("Tautan harus diawali https://");
     if(!isi&&!tl)return err("Isi atau tautan harus diisi");
   }
-  const k={id:x.id,kelas:cls,tipe:x.tipe,judul:j,tampil:tm,tutup:tu,isi,tautan:tl,soal};
-  ed=null;gDo({a:"g_konten_simpan",k},"Tersimpan");
+  const id=x.id||("k"+Date.now().toString(36)+Math.random().toString(36).slice(2,5));
+  const k={id,kelas:cls,tipe:x.tipe,judul:j,tampil:tm,tutup:tu,isi,tautan:tl,soal};
+  ed=null;gDo({a:"g_konten_simpan",k},"Tersimpan",()=>{const i=G.konten.findIndex(z=>z.id==id);if(i>=0)G.konten[i]=k;else G.konten.push(k)});
 }
 function gNilai(){
   const L=G.konten.filter(k=>k.kelas==cls&&k.tipe!="materi"),S=G.siswa.filter(s=>s.kelas==cls);
@@ -364,7 +445,8 @@ function saveJ(){
   const err=t=>{$("jerr").textContent=t},j={id:jed.id,hari:$("jh").value,mulai:$("jm").value,selesai:$("js").value,kelas:$("jk").value.trim(),mapel:$("jp").value.trim(),ruang:$("jr").value.trim()};
   if(!j.mulai||!j.selesai||!j.kelas||!j.mapel)return err("Jam, kelas, dan mata pelajaran wajib diisi");
   if(j.selesai<=j.mulai)return err("Jam selesai harus setelah jam mulai");
-  jed=null;gDo({a:"g_jadwal_simpan",j},"Jadwal tersimpan");
+  j.id=j.id||("j"+Date.now().toString(36)+Math.random().toString(36).slice(2,5));
+  jed=null;gDo({a:"g_jadwal_simpan",j},"Jadwal tersimpan",()=>{const i=G.jadwal.findIndex(z=>z.id==j.id);if(i>=0)G.jadwal[i]=j;else G.jadwal.push(j)});
 }
 /* ================= EVENT ================= */
 function konfirm(t,txt){if(t.dataset.arm)return true;t.dataset.arm="1";t.dataset.o=t.textContent;t.textContent=txt;setTimeout(()=>{if(t.isConnected){delete t.dataset.arm;t.textContent=t.dataset.o}},3500);return false}
@@ -376,28 +458,49 @@ app.onclick=async e=>{
   else if(d.open!==undefined){open=d.open||null;armed=null;sView()}
   else if(d.send){sKirim(d.send)}
   else if(d.tug){sTugas(d.tug)}
-  else if(d.gt){gtab=d.gt;ed=null;gView()}
+  else if(d.gt){gtab=d.gt;ed=null;sed=null;gView()}
+  else if(d.se){const x=G.siswa.find(z=>z.kelas==cls&&z.key==d.se);if(x){sed={lama:x.key,nis:x.nis,nisn:x.nisn,nama:x.nama,jk:x.jk||"L"};gView();$("fm")&&$("fm").focus()}}
+  else if(d.sd){if(konfirm(t,"Yakin hapus?")){const k=d.sd;gDo({a:"g_siswa_hapus",kelas:cls,nisns:[k]},"Siswa dihapus",()=>{G.siswa=G.siswa.filter(z=>!(z.kelas==cls&&z.key==k))})}}
+  else if(d.g=="scancel"){sed=null;gView()}
+  else if(d.g=="uji"){$("pnl").innerHTML=`<div class="pf"><h3>Uji login siswa</h3><p class="mu sm">Ketik persis seperti yang akan diketik siswa untuk memeriksa apakah ia bisa masuk.</p><div class="row"><label>NIS atau NISN<input id="ui" autocomplete="off"></label><label style="flex:2">Nama lengkap<input id="un" autocomplete="off"></label></div><button class="b" data-g="ujiok">Periksa</button> <button class="lk" data-g="scancel">Tutup</button><p id="ujir" style="margin:10px 0 0"></p></div>`;$("ui").focus()}
+  else if(d.g=="ujiok"){
+    const r=$("ujir");r.className="";r.textContent="Memeriksa...";
+    try{const x=await call({pw,a:"g_uji",nisn:$("ui").value.trim(),nama:$("un").value.trim()});
+      if(x.hasil=="cocok"){r.className="ok";r.textContent=`Berhasil. Cocok dengan ${x.nama} (kelas ${x.kelas}). Siswa ini bisa masuk dengan data tersebut.`}
+      else if(x.hasil=="nama_beda"){r.className="er";r.textContent=`Nomor ditemukan untuk siswa bernama "${x.nama}" (kelas ${x.kelas}), tetapi nama yang diketik berbeda. Nama harus sama dengan data di tabel.`}
+      else{r.className="er";r.textContent="Nomor itu tidak ada di data. Periksa kolom NIS dan NISN di tabel: mungkin kosong atau salah ketik."}
+    }catch(e){r.className="er";r.textContent=e.message}
+  }
+  else if(d.g=="ssave"){
+    const z={nis:$("fn").value.trim(),nisn:$("fb").value.trim(),nama:$("fm").value.trim(),jk:$("fj").value},k=z.nisn||z.nis,er=m=>{$("serr").textContent=m};
+    if(!z.nama)return er("Nama wajib diisi");if(!k)return er("Isi NIS atau NISN (salah satu boleh kosong)");
+    if(G.siswa.some(x=>x.key==k&&x.key!=sed.lama))return er("NIS/NISN itu sudah dipakai siswa lain");
+    const lama=sed.lama;sed=null;
+    if(!lama)gDo({a:"g_siswa_simpan",kelas:cls,rows:[z]},"Siswa ditambahkan",()=>{G.siswa.push({kelas:cls,nis:z.nis,nisn:z.nisn,nama:z.nama,jk:z.jk,key:k})});
+    else gDo({a:"g_siswa_ubah",kelas:cls,lama,z},"Data siswa diperbarui",()=>{
+      const x=G.siswa.find(y=>y.kelas==cls&&y.key==lama);Object.assign(x,z,{key:k});
+      if(k!=lama)[G.hasil,G.tugas,G.absensi].forEach(A=>A.forEach(a=>{if(String(a.nisn)==lama)a.nisn=k}))});
+  }
   else if(d.g=="rf"){gLoad("Data dimuat ulang")}
   else if(d.g=="out"){sessionStorage.removeItem("pw");localStorage.removeItem("pw");pw="";G=null;gLogin()}
   else if(d.g=="nk"){const v=$("nk").value.trim();if(v){if(!extra.includes(v))extra.push(v);cls=v;gView()}}
-  else if(d.g=="addf"){$("pnl").innerHTML=`<div class="row"><input id="sn" placeholder="NIS"><input id="sb" placeholder="NISN"><input id="sm" placeholder="Nama siswa"><select id="sj"><option>L</option><option>P</option></select><button class="b" data-g="addok">Simpan</button></div>`}
-  else if(d.g=="addok"){simpanSiswa([{nis:$("sn").value.trim(),nisn:$("sb").value.trim(),nama:$("sm").value.trim(),jk:$("sj").value}])}
+  else if(d.g=="addf"){sed={lama:"",nis:"",nisn:"",nama:"",jk:"L"};gView();$("fm")&&$("fm").focus()}
   else if(d.g=="paste"){$("pnl").innerHTML=`<label class="mu">Satu siswa per baris: NIS, NISN, Nama, L/P (pisahkan dengan tab, koma, atau titik koma)<textarea id="pt" rows="6"></textarea></label><button class="b" data-g="pastok">Simpan</button>`}
   else if(d.g=="pastok"){simpanSiswa(parseRows($("pt").value.split(/\r?\n/).map(l=>l.split(l.indexOf("\t")>=0?"\t":/[;,]/))))}
   else if(d.g=="dls"){const L=G.siswa.filter(s=>s.kelas==cls);rows2xlsx("Siswa "+cls+".xlsx",[["Siswa",[["No","NIS","NISN","Nama Siswa","L/P"]].concat(L.map((s,i)=>[i+1,s.nis,s.nisn,s.nama,s.jk]))]])}
-  else if(d.g=="dels"){const v=[...document.querySelectorAll(".ck:checked")].map(c=>c.value);if(!v.length)return say("Centang siswa yang mau dihapus",1);if(konfirm(t,"Yakin hapus "+v.length+"?"))gDo({a:"g_siswa_hapus",kelas:cls,nisns:v},v.length+" siswa dihapus")}
+  else if(d.g=="dels"){const v=[...document.querySelectorAll(".ck:checked")].map(c=>c.value);if(!v.length)return say("Centang siswa yang mau dihapus",1);if(konfirm(t,"Yakin hapus "+v.length+"?"))gDo({a:"g_siswa_hapus",kelas:cls,nisns:v},v.length+" siswa dihapus",()=>{G.siswa=G.siswa.filter(z=>!(z.kelas==cls&&v.includes(z.key)))})}
   else if(d.new){ed={id:"",tipe:d.new,judul:"",tampil:today(),tutup:"",isi:"",tautan:"",soal:[]};gView()}
   else if(d.ed){const k=G.konten.find(k=>k.id==d.ed);ed=JSON.parse(JSON.stringify(k));gView()}
   else if(d.g=="cancelK"){ed=null;gView()}
   else if(d.g=="saveK"){saveK()}
-  else if(d.kdel){if(konfirm(t,"Yakin hapus?"))gDo({a:"g_konten_hapus",id:d.kdel},"Dihapus")}
-  else if(d.nt){gDo({a:"g_nilai_tugas",id:d.nt,nilai:$("nv"+d.nt).value.trim(),catatan:$("nc"+d.nt).value.trim()},"Nilai tersimpan")}
-  else if(d.hdel){if(konfirm(t,"Yakin?"))gDo({a:"g_hasil_hapus",id:d.hdel},"Hasil dihapus, siswa bisa mengulang")}
+  else if(d.kdel){if(konfirm(t,"Yakin hapus?"))gDo({a:"g_konten_hapus",id:d.kdel},"Dihapus",()=>{G.konten=G.konten.filter(k=>k.id!=d.kdel)})}
+  else if(d.nt){const nv=$("nv"+d.nt).value.trim(),nc=$("nc"+d.nt).value.trim();gDo({a:"g_nilai_tugas",id:d.nt,nilai:nv,catatan:nc},"Nilai tersimpan",()=>{const g=G.tugas.find(z=>z.id==d.nt);if(g){g.nilai=nv;g.catatan=nc}})}
+  else if(d.hdel){if(konfirm(t,"Yakin?"))gDo({a:"g_hasil_hapus",id:d.hdel},"Hasil dihapus, siswa bisa mengulang",()=>{G.hasil=G.hasil.filter(h=>h.id!=d.hdel)})}
   else if(d.g=="rekap"){rekap()}
   else if(d.ab){const p=d.ab.split("|");if(abD[p[0]]==p[1])delete abD[p[0]];else abD[p[0]]=p[1];$("body").innerHTML=gBody()}
   else if(d.g=="abAll"){G.siswa.filter(s=>s.kelas==cls).forEach(s=>{if(!abD[s.key])abD[s.key]="H"});$("body").innerHTML=gBody()}
-  else if(d.g=="abSave"){const t=abT||today();gDo({a:"g_absen_simpan",tanggal:t,kelas:cls,rows:G.siswa.filter(s=>s.kelas==cls&&abD[s.key]).map(s=>({nisn:s.key,nama:s.nama,status:abD[s.key]}))},"Absensi tersimpan")}
-  else if(d.g=="abDel"){if(konfirm(t,"Yakin hapus?")){abK="";gDo({a:"g_absen_hapus",tanggal:abT||today(),kelas:cls},"Absensi tanggal ini dihapus")}}
+  else if(d.g=="abSave"){const t=abT||today(),R=G.siswa.filter(s=>s.kelas==cls&&abD[s.key]).map(s=>({nisn:s.key,nama:s.nama,status:abD[s.key]}));gDo({a:"g_absen_simpan",tanggal:t,kelas:cls,rows:R},"Absensi tersimpan",()=>{G.absensi=G.absensi.filter(a=>!(a.tanggal==t&&a.kelas==cls)).concat(R.map(r=>({tanggal:t,kelas:cls,nisn:r.nisn,nama:r.nama,status:r.status})))})}
+  else if(d.g=="abDel"){if(konfirm(t,"Yakin hapus?")){const tt=abT||today();gDo({a:"g_absen_hapus",tanggal:tt,kelas:cls},"Absensi tanggal ini dihapus",()=>{G.absensi=G.absensi.filter(a=>!(a.tanggal==tt&&a.kelas==cls));abK=""})}}
   else if(d.g=="abX"){
     const f=abF||today().slice(0,8)+"01",e=abE||today(),R=abRekap(f,e),A=G.absensi.filter(a=>a.kelas==cls&&a.tanggal>=f&&a.tanggal<=e),T=[...new Set(A.map(a=>a.tanggal))].sort();
     rows2xlsx("Rekap Absensi "+cls+" "+f+" sd "+e+".xlsx",[["Rekap",[["No","NISN","Nama","Hadir","Sakit","Izin","Alpa","Cabut","% Hadir"]].concat(R.map(x=>[x.i+1,x.s.key,x.s.nama,x.c.H,x.c.S,x.c.I,x.c.A,x.c.C,x.p]))],["Per Tanggal",[["No","Nama"].concat(T)].concat(R.map(x=>[x.i+1,x.s.nama].concat(T.map(tt=>{const a=A.find(a=>a.tanggal==tt&&String(a.nisn)==String(x.s.key));return a?a.status:""}))))]]);
@@ -406,7 +509,7 @@ app.onclick=async e=>{
   else if(d.jed){jed=JSON.parse(JSON.stringify(G.jadwal.find(j=>j.id==d.jed)));gView()}
   else if(d.g=="jcancel"){jed=null;gView()}
   else if(d.g=="jsave"){saveJ()}
-  else if(d.jdel){if(konfirm(t,"Yakin hapus?"))gDo({a:"g_jadwal_hapus",id:d.jdel},"Jadwal dihapus")}
+  else if(d.jdel){if(konfirm(t,"Yakin hapus?"))gDo({a:"g_jadwal_hapus",id:d.jdel},"Jadwal dihapus",()=>{G.jadwal=G.jadwal.filter(j=>j.id!=d.jdel)})}
   else if(d.g=="jdl"){rows2xlsx("Jadwal Mengajar.xlsx",[["Jadwal",[["Hari","Mulai","Selesai","Kelas","Mata Pelajaran","Ruang"]].concat(G.jadwal.slice().sort((a,b)=>a.hari-b.hari||(a.mulai<b.mulai?-1:1)).map(j=>[HR[j.hari],j.mulai,j.selesai,j.kelas,j.mapel,j.ruang]))]])}
 };
 app.onchange=e=>{
@@ -418,14 +521,15 @@ app.onchange=e=>{
   else if(t.id=="arf"||t.id=="art"){if(t.id=="arf")abF=t.value;else abE=t.value;$("body").innerHTML=gBody()}
   else if(t.id=="fi"&&t.files[0]){
     const r=new FileReader();
-    r.onload=()=>{try{const w=XLSX.read(r.result,{type:"array"});simpanSiswa(parseRows(XLSX.utils.sheet_to_json(w.Sheets[w.SheetNames[0]],{header:1,raw:false,defval:""})))}catch(x){say("File tidak bisa dibaca",1)}};
+    r.onload=async()=>{try{await needX();const w=XLSX.read(r.result,{type:"array"});simpanSiswa(parseRows(XLSX.utils.sheet_to_json(w.Sheets[w.SheetNames[0]],{header:1,raw:false,defval:""})))}catch(x){say(/pustaka/i.test(x.message)?x.message:"File tidak bisa dibaca",1)}};
     r.readAsArrayBuffer(t.files[0]);t.value="";
   }
 };
+app.oninput=e=>{if(e.target.id=="cs"){sq=e.target.value.trim().toLowerCase();$("stb").innerHTML=sRows()}};
 window.onhashchange=()=>location.reload();
 (function(){
-  if(location.hash=="#guru"){pw=sessionStorage.getItem("pw")||localStorage.getItem("pw")||"";rem=!!localStorage.getItem("pw");pw?gLoad():gLogin()}
-  else{const s=sessionStorage.getItem("me");if(s){me=JSON.parse(s);sLoad()}else sLogin()}
+  if(location.hash=="#guru"){pw=sessionStorage.getItem("pw")||localStorage.getItem("pw")||"";rem=!!localStorage.getItem("pw");warm();pw?(splash(),gLoad()):gLogin()}
+  else{const s=sessionStorage.getItem("me");warm();if(s){me=JSON.parse(s);splash();sLoad()}else sLogin()}
 })();
 </script>
 </body>
